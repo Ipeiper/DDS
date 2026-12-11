@@ -5,10 +5,11 @@
 module Phase_Accumulator (
     input logic clk,
     input logic rst,
-    input logic [15:0] fcw, // Frequency control word
-    output logic [15:0] phase
+    input logic [31:0] fcw, // Frequency control word
+    output logic [11:0] phase_out
 );
 
+logic [31:0] phase;
 
 //main accumulation circuit
 always_ff @(posedge clk) begin
@@ -19,5 +20,5 @@ always_ff @(posedge clk) begin
         phase<= phase + fcw;
 end
 
-
+assign phase_out = phase[31:19];
 endmodule
