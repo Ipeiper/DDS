@@ -20,5 +20,5 @@ always_ff @(posedge clk) begin
         phase<= phase + fcw;
 end
 
-assign phase_out = phase[31:19];
+assign phase_out = phase[31:20];
 endmodule
